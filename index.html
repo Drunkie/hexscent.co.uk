@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HexScent — Magnetic Exhaust Diffuser | Coming Soon (UK)</title>
+  <meta name="description" content="HexScent is an external magnetic, non-heat, replaceable dry scent diffuser shroud for 3D printer enclosures, PC exhaust fans, consoles, and AV cabinets. Coming soon to the UK.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 80'%3E%3Crect width='88' height='80' rx='16' fill='%230c1017'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'%3E%3Cpolygon points='29.5,12 43.5,20 43.5,36 29.5,44 15.5,36 15.5,20'/%3E%3Cpolygon points='57.5,12 71.5,20 71.5,36 57.5,44 43.5,36 43.5,20'/%3E%3Cpolygon points='43.5,35 57.5,43 57.5,59 43.5,67 29.5,59 29.5,43'/%3E%3C/g%3E%3Cpolyline points='57,12 43,20 43,36 58,43 58,59 44,67' fill='none' stroke='%230c1017' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='57,12 43,20 43,36 58,43 58,59 44,67' fill='none' stroke='%2334d399' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0c1017;
+      --bg-elevated: #121824;
+      --bg-card: #151c2a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(52, 211, 153, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #34d399;
+      --accent-dim: rgba(52, 211, 153, 0.12);
+      --accent-hover: #2cc18b;
+      --radius: 14px;
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 50% -10%, rgba(52, 211, 153, 0.11), transparent 70%),
+        radial-gradient(circle at 85% 25%, rgba(52, 211, 153, 0.05), transparent 40%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(12, 16, 23, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand svg {
+      width: 38px;
+      height: 35px;
+      flex-shrink: 0;
+    }
+
+    .brand .wordmark span {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .region-pill:hover {
+      border-color: var(--border-accent);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #062118;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-sm:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    h1 .accent {
+      color: var(--accent);
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    /* Waitlist form */
+    .waitlist-form {
+      display: flex;
+      gap: 10px;
+      max-width: 460px;
+      margin-bottom: 12px;
+    }
+
+    .waitlist-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .waitlist-form input::placeholder {
+      color: #64748b;
+    }
+
+    .waitlist-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .waitlist-form button {
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #062118;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .waitlist-form button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      font-size: 0.88rem;
+      max-width: 460px;
+    }
+
+    /* Hardware preview card */
+    .hardware-card {
+      background: linear-gradient(160deg, var(--bg-card), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hardware-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 20%, rgba(52, 211, 153, 0.12), transparent 55%);
+      pointer-events: none;
+    }
+
+    .shroud-visual {
+      aspect-ratio: 1 / 1;
+      max-width: 300px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      background: #0a0e14;
+      border: 2px solid #222c3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .shroud-visual .pull-tab {
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 54px;
+      border-radius: 0 8px 8px 0;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+
+    .shroud-visual svg {
+      width: 140px;
+      height: 128px;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .spec-item {
+      background: rgba(12, 16, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+    }
+
+    .spec-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spec-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 60ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Scent Collection */
+    .scent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .scent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .scent-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .scent-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scent-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .scent-family {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .scent-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .scent-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Compatibility */
+    .compat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .compat-chip {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Pricing */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 780px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border-color: var(--border-accent);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.06), var(--bg-card));
+    }
+
+    .price-amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 10px 0 6px;
+    }
+
+    .price-amount span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .price-list li::before {
+      content: "— ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .grid-3, .grid-2, .scent-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 48px 0 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .waitlist-form {
+        flex-direction: column;
+      }
+      .region-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="HexScent Home">
+        <svg viewBox="0 0 88 80" aria-hidden="true">
+          <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round">
+            <polygon points="29.5,12 43.5,20 43.5,36 29.5,44 15.5,36 15.5,20"/>
+            <polygon points="57.5,12 71.5,20 71.5,36 57.5,44 43.5,36 43.5,20"/>
+            <polygon points="43.5,35 57.5,43 57.5,59 43.5,67 29.5,59 29.5,43"/>
+          </g>
+          <polyline points="57,12 43,20 43,36 58,43 58,59 44,67" fill="none" stroke="#0c1017" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="57,12 43,20 43,36 58,43 58,59 44,67" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">Hex<span>Scent</span></span>
+      </a>
+      <div class="nav-actions">
+        <a class="region-pill" href="https://hexscent.com" title="Switch to International site">UK (GBP) &middot; Switch to .com</a>
+        <a class="btn-sm" href="#notify">Notify Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="badge-dot"></span> Coming Soon &middot; UK Launch</div>
+          <h1>Signature scent.<br><span class="accent">Powered by your setup.</span></h1>
+          <p class="lead">
+            Long-lasting, dry hexagonal scent wafers that turn exhaust airflow from your 3D printer enclosure, PC, or console into subtle, room-filling fragrance. Zero liquids, zero heat, and nothing inside your hardware.
+          </p>
+
+          <form class="waitlist-form" id="notify" action="https://formspree.io/f/xjyrzwqn" method="POST" novalidate>
+            <input type="hidden" name="region" value="UK (hexscent.co.uk)">
+            <input type="hidden" name="_subject" value="New HexScent UK Waitlist Sign-up">
+            <input type="email" id="email" name="email" placeholder="you@example.co.uk" aria-label="Email address" required>
+            <button type="submit">Join UK Waitlist</button>
+          </form>
+          <p class="form-note">One email when UK pre-orders open. No spam.</p>
+          <div class="form-status" id="form-status" role="status"></div>
+        </div>
+
+        <div class="hardware-card" aria-label="HexScent magnetic shroud preview">
+          <div class="shroud-visual">
+            <div class="pull-tab" title="7 mm branded slide-in wafer pull-tab"></div>
+            <svg viewBox="0 0 88 80" aria-hidden="true">
+              <g fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">
+                <polygon points="29.5,12 43.5,20 43.5,36 29.5,44 15.5,36 15.5,20"/>
+                <polygon points="57.5,12 71.5,20 71.5,36 57.5,44 43.5,36 43.5,20"/>
+                <polygon points="43.5,35 57.5,43 57.5,59 43.5,67 29.5,59 29.5,43"/>
+              </g>
+              <polyline points="57,12 43,20 43,36 58,43 58,59 44,67" fill="none" stroke="#0c1017" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="57,12 43,20 43,36 58,43 58,59 44,67" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="spec-strip">
+            <div class="spec-item">
+              <div class="spec-val">120 &times; 120 mm</div>
+              <div class="spec-lbl">9.5 mm slim bezel</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">30 Days</div>
+              <div class="spec-lbl">Per dry wafer</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">0 Liquids</div>
+              <div class="spec-lbl">100% external</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scents">
+      <div class="container">
+        <h2 class="section-title">The launch scent lineup</h2>
+        <p class="section-sub">Six dry, 30-day fragrance wafers crafted for print rooms and desk spaces — slide a new scent into your shroud in seconds.</p>
+        <div class="scent-grid">
+          <article class="scent-card">
+            <div class="scent-head">
+              <span class="scent-family">Woody &amp; Green</span>
+              <span class="scent-dot" style="background:#34d399; box-shadow:0 0 10px rgba(52,211,153,0.45);"></span>
+            </div>
+            <h3>Forest Melody</h3>
+            <p>Crisp pine, cedarleaf, and cool woodland air for a grounded, focused workspace.</p>
+          </article>
+          <article class="scent-card">
+            <div class="scent-head">
+              <span class="scent-family">Warm &amp; Smoky</span>
+              <span class="scent-dot" style="background:#d97706; box-shadow:0 0 10px rgba(217,119,6,0.45);"></span>
+            </div>
+            <h3>Wood Incense</h3>
+            <p>Dry sandalwood, charred cedar, and subtle resin — rich without ever feeling heavy.</p>
+          </article>
+          <article class="scent-card">
+            <div class="scent-head">
+              <span class="scent-family">Clean &amp; Aquatic</span>
+              <span class="scent-dot" style="background:#38bdf8; box-shadow:0 0 10px rgba(56,189,248,0.45);"></span>
+            </div>
+            <h3>Blue Fresh</h3>
+            <p>Cool ozonic breeze and crisp air — built to keep long print runs, gaming, or work sessions feeling fresh.</p>
+          </article>
+          <article class="scent-card">
+            <div class="scent-head">
+              <span class="scent-family">Fresh &amp; Herbal</span>
+              <span class="scent-dot" style="background:#a78bfa; box-shadow:0 0 10px rgba(167,139,250,0.45);"></span>
+            </div>
+            <h3>Lemon Lavender</h3>
+            <p>Bright zesty citrus balanced with calming wild lavender for late-night setups.</p>
+          </article>
+          <article class="scent-card">
+            <div class="scent-head">
+              <span class="scent-family">Crisp &amp; Botanical</span>
+              <span class="scent-dot" style="background:#a3e635; box-shadow:0 0 10px rgba(163,230,53,0.45);"></span>
+            </div>
+            <h3>English Pear &amp; Freesia</h3>
+            <p>Ripe orchard pear layered over soft white freesia — clean, modern, and understated.</p>
+          </article>
+          <article class="scent-card">
+            <div class="scent-head">
+              <span class="scent-family">Dark &amp; Refined</span>
+              <span class="scent-dot" style="background:#fb7185; box-shadow:0 0 10px rgba(251,113,133,0.45);"></span>
+            </div>
+            <h3>Rose Ebony</h3>
+            <p>Velvety dark rose grounded by smooth ebony wood for an elevated evening scent.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Engineered for hardware, not hallways</h2>
+        <p class="section-sub">Designed to sit cleanly on the outside of your exhaust grille so your components stay spotless.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-kicker">01 &middot; Magnetic Shroud</div>
+            <h3>Snaps on in seconds</h3>
+            <p>Precision matte-black 120 &times; 120 &times; 9.5 mm bezel attaches magnetically to steel exhaust grilles with no tools, adhesives, or screws.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">02 &middot; Honeycomb Wafer</div>
+            <h3>Slide-in dry EVA core</h3>
+            <p>Open-cell hexagonal honeycomb scented polymer wafer (98 &times; 86 &times; 4.0 mm) with a 7 mm rounded pull-tab for effortless 30-day swaps.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">03 &middot; Zero Residue</div>
+            <h3>Nothing inside your machine</h3>
+            <p>Powered purely by your existing exhaust airflow. No heat elements, no oils, no aerosols, and zero fragrance drawn into your print chamber or PC case.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Built for print rooms &amp; desk setups</h2>
+        <p class="section-sub">Snaps magnetically onto any 120 mm exhaust grille — ideal for keeping multi-hour 3D print rooms and enclosed setups smelling clean without touching the build chamber.</p>
+        <div class="compat-row">
+          <div class="compat-chip">3D Printer Enclosures (120 mm Exhaust)</div>
+          <div class="compat-chip">PC Exhaust Fans (120 mm)</div>
+          <div class="compat-chip">Xbox Series X / S</div>
+          <div class="compat-chip">NAS &amp; AV Cabinets</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Target UK launch pricing</h2>
+        <p class="section-sub">Simple hardware, affordable refills.</p>
+        <div class="grid-2">
+          <div class="price-card featured">
+            <div>
+              <div class="card-kicker">Starter Kit</div>
+              <h3>Shroud + Scent Wafer</h3>
+              <div class="price-amount">&pound;19.99 <span>est.</span></div>
+              <ul class="price-list">
+                <li>1 &times; Matte-black magnetic diffuser shroud</li>
+                <li>1 &times; Dry honeycomb EVA scent wafer (30 days)</li>
+                <li>Tool-free magnetic fit for 120 mm exhausts</li>
+              </ul>
+            </div>
+          </div>
+          <div class="price-card">
+            <div>
+              <div class="card-kicker">Refill Pack</div>
+              <h3>3-Pack Dry Wafers</h3>
+              <div class="price-amount">&pound;10.99 <span>est.</span></div>
+              <ul class="price-list">
+                <li>3 &times; Sealed honeycomb EVA polymer wafers</li>
+                <li>Up to 90 days of continuous subtle scent</li>
+                <li>Slide-in 7 mm pull-tab swap in seconds</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 HexScent &middot; hexscent.co.uk</div>
+      <div class="footer-links">
+        <a href="https://hexscent.com">International (hexscent.com)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('notify');
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if (!email || !email.includes('@')) {
+        statusEl.textContent = 'Please enter a valid email address.';
+        statusEl.style.display = 'block';
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Joining...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          statusEl.textContent = "Thanks — you're on the UK launch list (" + email + ").";
+          form.reset();
+        } else {
+          statusEl.textContent = 'Something went wrong — please try again in a moment.';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Network error — please check your connection and try again.';
+      } finally {
+        statusEl.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Join UK Waitlist';
+      }
+    });
+  </script>
+</body>
+</html>
